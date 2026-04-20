@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: какая терапия подойдёт тебе · для подростков</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f3f7fb 0%, #e3edf6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .app-container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 42px;
+            box-shadow: 0 25px 45px rgba(0, 20, 40, 0.12);
+            padding: 34px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.25s;
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 650;
+            color: #1b3b5c;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .subhead {
+            font-size: 1.05rem;
+            color: #3d6079;
+            margin-bottom: 30px;
+            border-left: 5px solid #7aa5c2;
+            padding-left: 20px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .progress-container { margin-bottom: 28px; }
+        .progress-bar {
+            height: 8px;
+            background: #d4e1ed;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2f7ca6, #5b9ec9);
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+        .question-card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 28px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            margin-bottom: 28px;
+            border: 1px solid #eaf0f6;
+        }
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 520;
+            color: #163A5C;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 16px 22px;
+            background: #f9fdfe;
+            border-radius: 80px;
+            border: 1.8px solid #deeaf3;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+        .option:hover {
+            background: #e4f0fa;
+            border-color: #a1c3db;
+        }
+        .option input[type="radio"] {
+            margin-right: 20px;
+            accent-color: #2f7ca6;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+        .option.selected {
+            background: #d6e9fc;
+            border-color: #2f7ca6;
+            box-shadow: 0 6px 12px rgba(47,124,166,0.08);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        button {
+            background: white;
+            border: 1.5px solid #b8cfde;
+            color: #1b3b5c;
+            padding: 15px 32px;
+            border-radius: 80px;
+            font-size: 1.1rem;
+            font-weight: 520;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 8px rgba(0,0,0,0.02);
+            min-width: 130px;
+        }
+        button.primary {
+            background: #1b3b5c;
+            border-color: #1b3b5c;
+            color: white;
+            box-shadow: 0 12px 20px -10px rgba(27,59,92,0.3);
+        }
+        button.primary:hover {
+            background: #123250;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .result-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 28px;
+            margin-top: 10px;
+        }
+        .therapy-badge {
+            display: inline-block;
+            background: #1b3b5c;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 80px;
+            font-weight: 650;
+            margin-bottom: 24px;
+            font-size: 1.7rem;
+        }
+        .reason {
+            background: #edf5fc;
+            padding: 24px;
+            border-radius: 24px;
+            margin: 28px 0 20px;
+            border-left: 7px solid #2f7ca6;
+            font-size: 1.05rem;
+        }
+        .scores-detail {
+            font-size: 0.95rem;
+            color: #3a5f7a;
+            margin: 25px 0 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .score-item {
+            background: #e1edf6;
+            padding: 7px 22px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        .reset-btn {
+            margin-top: 28px;
+            width: 100%;
+        }
+        .error-message {
+            color: #bc3f3f;
+            margin: 12px 0 0;
+            font-weight: 500;
+        }
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #5f82a0;
+            text-align: center;
+        }
+        .emoji-deco { font-size: 1.8rem; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h1>
+        <span class="emoji-deco">🎭</span> 
+        Твоя терапия
+    </h1>
+    <div class="subhead">научно‑обоснованный подбор · 20 вопросов о тебе</div>
+
+    <!-- Экран с вопросами -->
+    <div id="quiz-screen">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div id="question-card" class="question-card">
+            <div id="question-text" class="question-text">Загрузка...</div>
+            <div id="options-container" class="options"></div>
+        </div>
+        <div class="nav-buttons">
+            <button id="prev-btn" disabled>← Назад</button>
+            <button id="next-btn" class="primary">Далее →</button>
+        </div>
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+    <!-- Экран результата -->
+    <div id="result-screen" style="display: none;">
+        <div class="result-card">
+            <div style="font-size: 2rem; margin-bottom: 10px;">✨ Твой результат</div>
+            <div id="therapy-badge" class="therapy-badge"></div>
+            <div id="therapy-description" style="font-size: 1.2rem; margin: 18px 0 6px;"></div>
+            <div id="reason-block" class="reason"></div>
+            <div id="scores-detail" class="scores-detail"></div>
+            <button id="reset-btn" class="primary reset-btn">🔄 Пройти заново</button>
+        </div>
+    </div>
+    <div class="footer-note">
+        * Основано на показаниях к арт‑, театральной, игровой и кинотерапии (подростковый возраст)
+    </div>
+</div>
+
+<script>
+    (function(){
+        "use strict";
+
+        // ---------- ОПРОСНИК (20 ВОПРОСОВ, ФОРМУЛИРОВКИ ДЛЯ ПОДРОСТКА) ----------
+        // по 5 вопросов на каждую терапию (art, theatre, play, cinema)
+        const questions = [
+            // АРТ-ТЕРАПИЯ (5)
+            { text: "Мне трудно выразить словами то, что я чувствую внутри — проще нарисовать или слепить.", category: "art" },
+            { text: "Я часто испытываю тревогу, грусть или сильные перепады настроения.", category: "art" },
+            { text: "Мне нравится рисовать, делать коллажи, лепить или заниматься творчеством.", category: "art" },
+            { text: "Когда я злюсь или расстроен(а), мне помогает что‑то делать руками (рисовать, чертить).", category: "art" },
+            { text: "Я хотел(а) бы научиться лучше понимать свои эмоции и не держать всё в себе.", category: "art" },
+            
+            // ТЕАТРАЛЬНАЯ ТЕРАПИЯ (5)
+            { text: "В компании сверстников я часто стесняюсь, мне сложно заговорить первым.", category: "theatre" },
+            { text: "Мне нравится воображать себя другим человеком, примерять разные роли.", category: "theatre" },
+            { text: "Я боюсь осуждения или насмешек, поэтому иногда проще отмолчаться.", category: "theatre" },
+            { text: "Мне было бы интересно поучаствовать в сценках или импровизациях.", category: "theatre" },
+            { text: "Иногда я чувствую, что окружающие меня не понимают, и хочется быть услышанным.", category: "theatre" },
+            
+            // ИГРОВАЯ ТЕРАПИЯ (5)
+            { text: "Бывает, я резко реагирую, могу вспылить или разозлиться без видимой причины.", category: "play" },
+            { text: "У меня есть страхи или тревожные мысли, от которых сложно избавиться.", category: "play" },
+            { text: "Я люблю играть — в настолки, видеоигры или ролевые игры, там я расслабляюсь.", category: "play" },
+            { text: "Когда я напряжён(а), мне помогает отвлечься на игру или активное занятие.", category: "play" },
+            { text: "Я хотел(а) бы научиться лучше контролировать свои импульсы и эмоции.", category: "play" },
+            
+            // КИНОТЕРАПИЯ (5)
+            { text: "Мне сложно разобраться, почему я поступаю так или иначе, и что движет другими.", category: "cinema" },
+            { text: "Я смотрю фильмы/сериалы с интересом и могу долго обсуждать героев.", category: "cinema" },
+            { text: "В школе или в компании бывают конфликты, и я не всегда знаю, как правильно себя вести.", category: "cinema" },
+            { text: "Я люблю анализировать сюжеты, представлять себя на месте персонажа.", category: "cinema" },
+            { text: "Мне было бы полезно лучше понимать эмоции людей и развить эмпатию.", category: "cinema" }
+        ];
+
+        const categories = ['art', 'theatre', 'play', 'cinema'];
+        const categoryNames = {
+            art: '🎨 Арт-терапия',
+            theatre: '🎭 Театральная терапия',
+            play: '🎲 Игровая терапия',
+            cinema: '🎬 Кинотерапия'
+        };
+
+        let scores = { art: 0, theatre: 0, play: 0, cinema: 0 };
+        let currentIndex = 0;
+        let answers = new Array(questions.length).fill(null);
+
+        // DOM элементы
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const errorMsg = document.getElementById('error-message');
+        const resetBtn = document.getElementById('reset-btn');
+        const therapyBadge = document.getElementById('therapy-badge');
+        const therapyDescription = document.getElementById('therapy-description');
+        const reasonBlock = document.getElementById('reason-block');
+        const scoresDetail = document.getElementById('scores-detail');
+
+        // Шкала ответов (0–3)
+        const answerOptions = [
+            { value: 0, label: "Совсем не про меня" },
+            { value: 1, label: "Скорее не про меня" },
+            { value: 2, label: "Отчасти про меня" },
+            { value: 3, label: "Полностью про меня" }
+        ];
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            questionText.textContent = `${currentIndex+1}. ${q.text}`;
+            
+            let html = '';
+            const selectedVal = answers[currentIndex];
+            answerOptions.forEach(opt => {
+                const checked = (selectedVal === opt.value) ? 'checked' : '';
+                html += `
+                    <label class="option ${selectedVal === opt.value ? 'selected' : ''}">
+                        <input type="radio" name="answer" value="${opt.value}" ${checked}> ${opt.label}
+                    </label>
+                `;
+            });
+            optionsContainer.innerHTML = html;
+
+            document.querySelectorAll('input[name="answer"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const val = parseInt(e.target.value);
+                    answers[currentIndex] = val;
+                    errorMsg.textContent = '';
+                    document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                    e.target.closest('.option').classList.add('selected');
+                    updateNavButtons();
+                });
+            });
+
+            const progress = (currentIndex / questions.length) * 100;
+            progressFill.style.width = progress + '%';
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = (currentIndex === 0);
+            if (currentIndex === questions.length - 1) {
+                nextBtn.textContent = 'Узнать результат 🎯';
+            } else {
+                nextBtn.textContent = 'Далее →';
+            }
+        }
+
+        function calculateScores() {
+            categories.forEach(c => scores[c] = 0);
+            for (let i = 0; i < questions.length; i++) {
+                const ans = answers[i];
+                if (ans !== null) {
+                    scores[questions[i].category] += ans;
+                }
+            }
+        }
+
+        function getTopCategory() {
+            let maxCat = 'art';
+            let maxScore = -1;
+            categories.forEach(c => {
+                if (scores[c] > maxScore) {
+                    maxScore = scores[c];
+                    maxCat = c;
+                }
+            });
+            return { category: maxCat, score: maxScore };
+        }
+
+        function generateReason(category) {
+            const reasons = {
+                art: "Тебе подходит арт‑терапия: высокие баллы по шкале творческого самовыражения и трудностей вербализации эмоций. Рисование, лепка и коллаж помогают подросткам безопасно выплеснуть тревогу и лучше понять себя.",
+                theatre: "Театральная терапия рекомендована: заметны сложности в общении и страх оценки. Драматерапия развивает уверенность, эмпатию и умение взаимодействовать через ролевые игры.",
+                play: "Игровая терапия — твой вариант: присутствуют импульсивность, тревожность или любовь к играм. Через игру подростки учатся управлять эмоциями и справляться со стрессом.",
+                cinema: "Кинотерапия подойдёт лучше всего: есть интерес к фильмам и желание разобраться в себе и других. Обсуждение киногероев улучшает эмоциональный интеллект и навыки общения."
+            };
+            return reasons[category] || "Рекомендация основана на анализе твоих ответов и научных данных.";
+        }
+
+        function showResult() {
+            calculateScores();
+            const top = getTopCategory();
+            const catName = categoryNames[top.category];
+            
+            therapyBadge.textContent = catName;
+            therapyDescription.textContent = `Твои ответы указывают на наибольшую пользу от ${catName.replace(/[🎨🎭🎲🎬]/g,'').trim()}.`;
+            reasonBlock.innerHTML = `<strong>🔬 Почему именно это:</strong> ${generateReason(top.category)}`;
+            
+            let detailHtml = '';
+            categories.forEach(c => {
+                detailHtml += `<span class="score-item">${categoryNames[c]}: ${scores[c]} баллов</span>`;
+            });
+            scoresDetail.innerHTML = detailHtml;
+            
+            quizScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+        }
+
+        function resetQuiz() {
+            currentIndex = 0;
+            answers = new Array(questions.length).fill(null);
+            categories.forEach(c => scores[c] = 0);
+            quizScreen.style.display = 'block';
+            resultScreen.style.display = 'none';
+            errorMsg.textContent = '';
+            renderQuestion();
+        }
+
+        function handleNext() {
+            if (answers[currentIndex] === null) {
+                errorMsg.textContent = 'Выбери один из вариантов, чтобы продолжить.';
+                return;
+            }
+            if (currentIndex === questions.length - 1) {
+                const missing = answers.some(a => a === null);
+                if (missing) {
+                    if (!confirm('Не на все вопросы даны ответы. Показать результат с текущими данными?')) {
+                        return;
+                    }
+                }
+                showResult();
+            } else {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function handlePrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function init() {
+            renderQuestion();
+            nextBtn.addEventListener('click', handleNext);
+            prevBtn.addEventListener('click', handlePrev);
+            resetBtn.addEventListener('click', resetQuiz);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
